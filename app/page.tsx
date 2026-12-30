@@ -14,7 +14,7 @@ export default function Home() {
   const show = entered ? "on" : "off", up = (d: number) => ({ variants: { off: { opacity: 0, y: 40 }, on: { opacity: 1, y: 0 } }, initial: "off", animate: show, transition: { duration: 0.8, delay: d, ease } });
   return (<>
     <div className="relative min-h-dvh overflow-hidden max-md:min-h-[max(100dvh,800px)]">
-      <motion.div {...up(0.5)} className="absolute bottom-[4dvh] left-1/2 w-[80vw] -translate-x-1/2 max-md:bottom-[84px] max-md:top-[494px] md:left-auto md:right-[25%] md:h-[74dvh] md:w-[36vw] md:translate-x-0">
+      <motion.div {...up(0.5)} className="absolute bottom-[4dvh] left-1/2 w-[80vw] -translate-x-1/2 max-md:bottom-[112px] max-md:top-[494px] md:left-auto md:right-[25%] md:h-[74dvh] md:w-[36vw] md:translate-x-0">
         <Skin skin="/skins/sixtyfive65.png" slim move={move} yaw={-0.35} label="3D model of the SixtyFive65 skin" className="size-full" />
       </motion.div>
       <div className="pointer-events-none relative flex min-h-dvh flex-col px-5 pt-[222px] md:max-w-[58vw] md:justify-center md:px-[6vw] md:pb-28 md:pt-24">

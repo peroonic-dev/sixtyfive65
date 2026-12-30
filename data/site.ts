@@ -20,6 +20,12 @@ export const MODES: Mode[] = [
   { id: "pot", name: "Pot", tier: "HT3", ...pvp("pot") },
   { id: "nethpot", name: "Neth Pot", tier: "LT3", ...pvp("neth_pot") },
 ];
+/** PvPHQ, Stand 30.12.2026. Weitere Modi einfach in tiers ergänzen. */
+export const PVPHQ = {
+  href: "https://pvphq.com/player/SixtyFive65",
+  tiers: [{ id: "diasmp", name: "Dia SMP", tier: "LT2" }],
+  stats: [["105", "points"], ["775-150", "wins and losses"], ["83.8%", "win rate"], ["2.40", "K/D"]],
+};
 export type Friend = { name: string; key: string; uuid: string; slim: boolean; note?: string };
 export const FRIENDS: Friend[] = [
   { name: "peroonic", key: "peroonic", uuid: "d74b6cce-f199-48d3-a76d-d348270ec87a", slim: true, note: "Made the PFP and banner" },
@@ -35,7 +41,10 @@ export const FRIENDS: Friend[] = [
   { name: "zack199110", key: "zack199110", uuid: "2813101f-7499-443f-8647-0ff645d045fd", slim: true },
   { name: "SpanishBull79", key: "spanishbull79", uuid: "6ddfe3de-878e-4f54-b971-b58c45c93903", slim: false },
 ];
-export const TRACKS = [
+/** Der erste Song startet beim Betreten. Spotify-Songs laufen über den offiziellen Spotify-Player. */
+export type Track = { title: string; src?: string; length?: number; spotify?: string };
+export const TRACKS: Track[] = [
+  { title: "Siesta Freestyle", spotify: "spotify:track:6ZHKeoIOkvmYUIfxHLtE2Z" },
   { title: "Sunset 65", src: "/audio/sunset65.mp3", length: 49.231 },
   { title: "Low HP", src: "/audio/lowhp.mp3", length: 41.739 },
 ];

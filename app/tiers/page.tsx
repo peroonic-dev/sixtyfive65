@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { MODES, PVPTIERS, UUID, namemc } from "@/data/site";
+import { MODES, PVPHQ, PVPTIERS, UUID, namemc } from "@/data/site";
 const size: Record<string, string> = { "1": "size-24 md:size-36", "2": "size-16 md:size-24", "3": "size-14 md:size-20" };
 export default function Tiers() {
   return (
@@ -22,7 +22,14 @@ export default function Tiers() {
             </ul>
           </section>))}
       </div>
-      <div className="slot mt-16 grid gap-6 p-6 backdrop-blur-sm md:grid-cols-[1fr_1fr_auto] md:items-center md:p-8">
+      <section aria-labelledby="hq" className="slot mt-16 p-6 backdrop-blur-sm md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4"><h2 id="hq" className="text-6xl text-ember">PvPHQ</h2><a className="btn bg-ember text-night" href={PVPHQ.href} target="_blank" rel="noreferrer">Open PvPHQ profile</a></div>
+        <div className="mt-6 grid gap-8 md:grid-cols-[auto_1fr] md:items-center">
+          <ul className="flex flex-wrap gap-6">{PVPHQ.tiers.map(m => <li key={m.id} className="flex items-center gap-4"><img src={`/icons/${m.id}.png`} alt="" className="size-20 object-contain" /><span><b className="block font-pixel text-5xl leading-none text-gold">{m.tier}</b><span className="font-pixel text-2xl">{m.name}</span></span></li>)}</ul>
+          <dl className="grid grid-cols-2 gap-5 lg:grid-cols-4">{PVPHQ.stats.map(([n, l]) => <div key={l} className="flex flex-col-reverse"><dt className="text-sun/80">{l}</dt><dd className="font-pixel text-4xl leading-none text-sun">{n}</dd></div>)}</dl>
+        </div>
+      </section>
+      <div className="slot mt-6 grid gap-6 p-6 backdrop-blur-sm md:grid-cols-[1fr_1fr_auto] md:items-center md:p-8">
         <p className="font-pixel text-2xl"><b className="mr-3 text-6xl text-gold">33</b>in tiers</p>
         <p className="font-pixel text-2xl"><b className="mr-3 text-6xl text-gold">54</b>in speedrunning</p>
         <div className="flex flex-wrap gap-3"><a className="btn bg-gold text-night" href={PVPTIERS} target="_blank" rel="noreferrer">PvPTiers</a><a className="btn bg-wine text-sun" href={namemc(UUID)} target="_blank" rel="noreferrer">NameMC</a></div>
