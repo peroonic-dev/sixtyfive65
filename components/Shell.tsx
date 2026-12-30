@@ -24,14 +24,15 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const spot = useRef<Spot | null>(null), spotReady = useRef(false), spotWant = useRef(false), spotBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = spotBox.current; if (SPOT < 0 || !box) return;
-    let dead = false; const w = window as unknown as { onSpotifyIframeApiReady?: (x: SpotApi) => void }, el = document.createElement("div"), js = document.createElement("script"); box.append(el);
+    let dead = false, again = 0; const w = window as unknown as { onSpotifyIframeApiReady?: (x: SpotApi) => void }, el = document.createElement("div"), js = document.createElement("script"); box.append(el);
     w.onSpotifyIframeApiReady = api => { if (dead) return; api.createController(el, { uri: TRACKS[SPOT].spotify!, width: "100%", height: 80, theme: "0" }, c => {
       if (dead) return c.destroy(); spot.current = c;
       c.addListener("ready", () => { spotReady.current = true; if (spotWant.current) c.play(); });
       c.addListener("playback_update", ({ data: d }) => {
-        if (!d.isPaused) { a.current?.ctx.suspend(); if (a.current) a.current.run++; setTrack(SPOT); setPlaying(true); spotWant.current = true; }
-        else if (spotWant.current && d.duration > 0 && d.position >= d.duration - 400) { c.seek(0); c.resume(); }
-        else if (d.position > 0) { spotWant.current = false; setTrack(t => { if (t === SPOT) setPlaying(false); return t; }); }
+        if (spotWant.current && d.duration > 0 && d.position >= d.duration - 60) { // Ende erreicht: von vorn
+          if (Date.now() - again > 4000) { again = Date.now(); setTimeout(() => { if (spotWant.current) { c.seek(0); c.play(); } }, 500); }
+        } else if (!d.isPaused) { a.current?.ctx.suspend(); if (a.current) a.current.run++; setTrack(SPOT); setPlaying(true); spotWant.current = true; }
+        else if (d.position > 0 && Date.now() - again > 4000) { spotWant.current = false; setTrack(t => { if (t === SPOT) setPlaying(false); return t; }); }
       });
     }); };
     js.src = "https://open.spotify.com/embed/iframe-api/v1"; js.async = true; document.body.append(js);
